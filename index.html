@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gloomin GO · Salon POS, payments and marketing</title>
+<meta name="description" content="Gloomin GO helps nail salons run the front desk, take card payments and grow: a salon POS built by a salon owner, card terminal setup, websites and marketing. Help in Khmer and English.">
+<link rel="icon" type="image/png" href="images/logo.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<meta property="og:title" content="Gloomin GO · Salon POS, payments and marketing">
+<meta property="og:description" content="A salon POS built by a salon owner, card payments and marketing. Help in Khmer and English.">
+<meta property="og:image" content="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1c1917; --ink2: #57534e; --line: #e7e5e4; --paper: #fbf7f3; --card: #fff;
+    --blush: #f7e4df; --accent: #c8311c; --accent-dark: #9f2615; --night: #1c1917;
+    --green: #166534; --green-soft: #dcfce7; --blue-soft: #dbeafe; --radius: 22px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: "Kantumruy Pro", system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--paper); line-height: 1.55; font-size: 18px; }
+  a { color: inherit; }
+  img { max-width: 100%; }
+  .wrap { width: min(1180px, 92vw); margin: 0 auto; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 24px; border-radius: 999px; font-weight: 600; font-size: 17px; text-decoration: none; border: 0; cursor: pointer; font-family: inherit; }
+  .btn-main { background: var(--accent); color: #fff; }
+  .btn-main:hover { background: var(--accent-dark); }
+  .btn-soft { background: var(--card); color: var(--ink); border: 1.5px solid var(--line); }
+  .btn-soft:hover { border-color: var(--ink2); }
+  .btn-light { background: #fff; color: var(--ink); }
+
+  /* ---------- contact strip ---------- */
+  .strip { background: var(--night); color: #e7e5e4; font-size: 14px; }
+  .strip .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; height: 40px; }
+  .strip a { color: #fff; font-weight: 600; text-decoration: none; }
+  .strip .lang { display: flex; gap: 6px; align-items: center; }
+  .strip .lang span { padding: 2px 10px; border-radius: 999px; background: rgba(255,255,255,0.1); }
+
+  /* ---------- header + menus ---------- */
+  header { position: sticky; top: 0; z-index: 20; background: rgba(251, 247, 243, 0.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 700; font-size: 23px; letter-spacing: -0.01em; }
+  .brand img { width: 44px; height: 44px; border-radius: 50%; background: #18181b; }
+  .brand .dot { color: var(--accent); }
+  nav.main { display: flex; align-items: center; gap: 4px; font-size: 16px; }
+  .menu { position: relative; }
+  .menu > button { background: none; border: 0; font: inherit; color: var(--ink); padding: 10px 14px; border-radius: 12px; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; }
+  .menu > button::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); opacity: 0.6; }
+  .menu:hover > button, .menu:focus-within > button { background: var(--blush); }
+  .drop { position: absolute; top: 100%; left: 0; min-width: 270px; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 10px; box-shadow: 0 20px 40px -20px rgba(0,0,0,0.25); display: none; }
+  .menu:hover .drop, .menu:focus-within .drop { display: block; }
+  .drop a { display: block; padding: 10px 12px; border-radius: 12px; text-decoration: none; }
+  .drop a b { display: block; font-size: 16px; }
+  .drop a span { font-size: 14px; color: var(--ink2); }
+  .drop a:hover { background: var(--paper); }
+  .hamburger { display: none; background: none; border: 1.5px solid var(--line); border-radius: 12px; width: 46px; height: 46px; cursor: pointer; position: relative; }
+  .hamburger span { display: block; width: 20px; height: 2px; background: var(--ink); margin: 0 auto; position: relative; }
+  .hamburger span::before, .hamburger span::after { content: ""; position: absolute; left: 0; width: 20px; height: 2px; background: var(--ink); }
+  .hamburger span::before { top: -6px; } .hamburger span::after { top: 6px; }
+
+  /* ---------- hero ---------- */
+  .hero { padding: 64px 0 56px; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+  .eyebrow { display: inline-block; font-size: 14px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); background: var(--blush); padding: 6px 14px; border-radius: 999px; }
+  h1 { font-size: clamp(38px, 5vw, 60px); line-height: 1.08; letter-spacing: -0.025em; margin: 18px 0; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .lead { font-size: 21px; color: var(--ink2); margin: 0 0 14px; max-width: 34em; }
+  .khmer { font-size: 20px; margin: 0 0 28px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .app-line { margin-top: 26px; display: flex; align-items: center; gap: 12px; font-size: 15px; color: var(--ink2); flex-wrap: wrap; }
+  .app-line .chip { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; font-weight: 600; color: var(--ink); }
+
+  /* front desk picture (made-up names) */
+  .mock { background: linear-gradient(140deg, #f9d9d2, #fbeee9 55%, #f3e3f1); border-radius: 28px; padding: 18px; box-shadow: 0 30px 60px -30px rgba(120, 40, 20, 0.35); }
+  .mock-top { display: flex; justify-content: space-between; align-items: center; padding: 4px 6px 14px; font-size: 13px; color: var(--ink2); }
+  .mock-top b { color: var(--ink); font-size: 15px; }
+  .mock-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 12px; }
+  .panel { background: rgba(255, 255, 255, 0.85); border-radius: 18px; padding: 12px; }
+  .panel h4 { margin: 0 0 10px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink2); }
+  .tech { display: flex; align-items: center; gap: 10px; padding: 9px; border-radius: 12px; background: #fff; margin-bottom: 8px; font-size: 14px; }
+  .tech:last-child { margin-bottom: 0; }
+  .av { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 14px; flex: none; }
+  .tech .n { font-weight: 700; } .tech .s { font-size: 12px; color: var(--ink2); }
+  .next { margin-left: auto; font-size: 10px; font-weight: 700; color: #fff; background: var(--accent); padding: 3px 8px; border-radius: 6px; }
+  .tkt { border-left: 5px solid; border-radius: 12px; background: #fff; padding: 9px 11px; margin-bottom: 8px; font-size: 13px; }
+  .tkt:last-child { margin-bottom: 0; }
+  .tkt .row { display: flex; justify-content: space-between; font-weight: 700; font-size: 14px; }
+  .pill { display: inline-block; margin-top: 5px; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; }
+
+  /* ---------- sections ---------- */
+  section { padding: 76px 0; scroll-margin-top: 80px; }
+  .center { text-align: center; }
+  h2 { font-size: clamp(30px, 3.6vw, 44px); line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 14px; }
+  .sub { color: var(--ink2); font-size: 19px; max-width: 42em; margin: 0 auto 44px; }
+  .kicker { font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+  .ic { width: 52px; height: 52px; border-radius: 16px; background: var(--blush); display: grid; place-items: center; }
+  .ic svg { width: 26px; height: 26px; stroke: var(--accent); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* three services */
+  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .pillar { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; display: flex; flex-direction: column; }
+  .pillar h3 { margin: 16px 0 8px; font-size: 23px; }
+  .pillar p { margin: 0 0 16px; color: var(--ink2); font-size: 16px; }
+  .ticks { margin: 0 0 20px; padding: 0; list-style: none; font-size: 16px; }
+  .ticks li { padding: 5px 0 5px 26px; position: relative; }
+  .ticks li::before { content: ""; position: absolute; left: 4px; top: 12px; width: 10px; height: 6px; border-left: 2.5px solid var(--accent); border-bottom: 2.5px solid var(--accent); transform: rotate(-45deg); }
+  .pillar .more { margin-top: auto; font-weight: 600; color: var(--accent); text-decoration: none; }
+  .call-row { margin-top: 30px; display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .call-row a.phone { font-weight: 700; font-size: 20px; text-decoration: none; }
+
+  /* alternating feature rows */
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; padding: 34px 0; }
+  .row2.flip .txt { order: 2; }
+  .row2 h3 { font-size: 30px; line-height: 1.2; margin: 0 0 12px; letter-spacing: -0.015em; }
+  .row2 p { color: var(--ink2); margin: 0 0 12px; }
+  .visual { background: linear-gradient(140deg, #f9d9d2, #fbeee9 55%, #f3e3f1); border-radius: 26px; padding: 22px; min-height: 260px; display: grid; place-items: center; }
+  .screen { background: #fff; border-radius: 18px; padding: 16px; width: 100%; max-width: 420px; box-shadow: 0 20px 40px -26px rgba(0,0,0,0.3); font-size: 14px; }
+  .screen h5 { margin: 0 0 10px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink2); }
+  .line { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+  .line:last-child { border-bottom: 0; }
+  .line.total { font-weight: 700; font-size: 16px; }
+  .tips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0; }
+  .tips span { text-align: center; padding: 8px 0; border-radius: 10px; background: var(--paper); font-weight: 600; }
+  .tips span.on { background: var(--ink); color: #fff; }
+  .paybtn { display: block; text-align: center; background: var(--accent); color: #fff; font-weight: 700; border-radius: 12px; padding: 11px; margin-top: 8px; }
+  .phone-mock { width: 230px; background: #18181b; border-radius: 34px; padding: 10px; box-shadow: 0 24px 50px -24px rgba(0,0,0,0.5); }
+  .phone-mock .in { background: linear-gradient(160deg, #fde8e4, #fff); border-radius: 26px; padding: 18px 14px; min-height: 360px; font-size: 13px; }
+  .big-num { font-size: 30px; font-weight: 700; margin: 2px 0 10px; }
+  .mini { background: #fff; border-radius: 14px; padding: 10px; margin-bottom: 8px; display: flex; justify-content: space-between; }
+  .bars { display: flex; align-items: flex-end; gap: 6px; height: 70px; margin: 8px 0 12px; }
+  .bars i { flex: 1; background: var(--accent); border-radius: 4px 4px 0 0; opacity: 0.85; }
+
+  /* payments */
+  .why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .why div { background: var(--night); color: #d6d3d1; border-radius: var(--radius); padding: 28px; font-size: 16px; }
+  .why b { display: block; font-size: 22px; color: #fff; margin-bottom: 8px; }
+
+  /* marketing services */
+  .services { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .service { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+  .service h3 { margin: 14px 0 10px; font-size: 21px; }
+  .soon { font-size: 12px; font-weight: 700; color: var(--ink2); background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 1px 7px; margin-left: 4px; white-space: nowrap; }
+
+  /* story */
+  .story { background: var(--night); color: #d6d3d1; border-radius: 32px; padding: 56px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
+  .story h2 { color: #fff; }
+  .perks { display: grid; gap: 12px; }
+  .perk { background: rgba(255,255,255,0.07); border-radius: 16px; padding: 16px 18px; }
+  .perk b { display: block; color: #fff; font-size: 19px; }
+  .perk span { font-size: 15px; }
+
+  /* consultation */
+  .consult { display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; background: var(--blush); border-radius: 32px; padding: 56px; }
+  .consult .phone { font-size: clamp(28px, 3.4vw, 38px); font-weight: 700; text-decoration: none; display: inline-block; margin: 8px 0 14px; }
+  form { background: #fff; border-radius: 24px; padding: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-content: start; }
+  form .full { grid-column: 1 / -1; }
+  form label { font-size: 14px; font-weight: 600; color: var(--ink2); display: block; margin-bottom: 6px; }
+  input, select, textarea { width: 100%; font: inherit; font-size: 17px; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--ink); }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+  .checks { display: flex; flex-wrap: wrap; gap: 10px; }
+  .checks label { display: flex; align-items: center; gap: 8px; background: var(--paper); border: 1.5px solid var(--line); border-radius: 999px; padding: 8px 14px; margin: 0; color: var(--ink); font-weight: 500; cursor: pointer; }
+  .checks input { width: auto; margin: 0; accent-color: var(--accent); }
+  .note { font-size: 14px; color: var(--ink2); margin: 0; }
+  #sent { display: none; background: var(--green-soft); color: var(--green); border-radius: 12px; padding: 12px 14px; font-weight: 600; }
+
+  /* ---------- footer ---------- */
+  footer { background: var(--night); color: #d6d3d1; padding: 56px 0 30px; margin-top: 40px; font-size: 16px; }
+  .fcols { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px; }
+  footer h4 { color: #fff; margin: 0 0 12px; font-size: 16px; }
+  footer a { text-decoration: none; color: #d6d3d1; display: block; padding: 3px 0; }
+  footer a:hover { color: #fff; }
+  .fbrand { display: flex; align-items: center; gap: 12px; color: #fff; font-weight: 700; font-size: 21px; margin-bottom: 12px; }
+  .fbrand img { width: 40px; height: 40px; border-radius: 50%; }
+  .legal { border-top: 1px solid rgba(255,255,255,0.12); margin-top: 36px; padding-top: 20px; font-size: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+  @media (max-width: 980px) {
+    .hero-grid, .row2, .story, .consult { grid-template-columns: 1fr; }
+    .row2.flip .txt { order: 0; }
+    .pillars, .why { grid-template-columns: 1fr; }
+    .services { grid-template-columns: 1fr 1fr; }
+    .fcols { grid-template-columns: 1fr 1fr; }
+    .hamburger { display: block; }
+    nav.main { display: none; position: absolute; top: 76px; left: 0; right: 0; background: #fff; flex-direction: column; align-items: stretch; padding: 12px 4vw 20px; border-bottom: 1px solid var(--line); max-height: calc(100vh - 116px); overflow: auto; }
+    nav.main.open { display: flex; }
+    .drop { position: static; display: block; box-shadow: none; border: 0; padding: 0 0 6px 12px; }
+    .story, .consult { padding: 32px 22px; }
+  }
+  @media (max-width: 560px) {
+    .services, .mock-grid, form, .fcols { grid-template-columns: 1fr; }
+    .strip .hide-sm { display: none; }
+    body { font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= Contact strip ================= -->
+<div class="strip">
+  <div class="wrap">
+    <span>Call or text <a href="tel:+17317980943">(731) 798-0943</a><span class="hide-sm"> · we answer in Khmer or English</span></span>
+    <span class="lang" aria-label="Languages we speak"><span>English</span><span lang="km">ខ្មែរ</span></span>
+  </div>
+</div>
+
+<!-- ================= Header + menus ================= -->
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Gloomin GO home">
+      <img src="images/logo.png" alt="">
+      <span>Gloomin<span class="dot">•</span>GO</span>
+    </a>
+    <button class="hamburger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav" onclick="toggleMenu(this)"><span></span></button>
+    <nav class="main" id="nav" aria-label="Main">
+      <div class="menu">
+        <button type="button">Payments</button>
+        <div class="drop">
+          <a href="#payments"><b>Salon card processing</b><span>A card terminal at your front desk</span></a>
+          <a href="#payments"><b>Tips &amp; card fees</b><span>Set your way, shown before the charge</span></a>
+        </div>
+      </div>
+      <div class="menu">
+        <button type="button">Salon POS</button>
+        <div class="drop">
+          <a href="#pos"><b>Front desk</b><span>Turn list, tickets, checkout</span></a>
+          <a href="#app"><b>Phone app</b><span>For techs and the owner</span></a>
+          <a href="#reports"><b>Payroll &amp; reports</b><span>Commission, tips, close out</span></a>
+        </div>
+      </div>
+      <div class="menu">
+        <button type="button">Marketing</button>
+        <div class="drop">
+          <a href="#marketing"><b>Website</b><span>Your salon online, with your prices</span></a>
+          <a href="#marketing"><b>Google &amp; social media</b><span>Get found and get reviews</span></a>
+          <a href="#marketing"><b>Graphic design</b><span>Menus, flyers, gift cards</span></a>
+        </div>
+      </div>
+      <div class="menu">
+        <button type="button">About</button>
+        <div class="drop">
+          <a href="#story"><b>Our story</b><span>Built at Zen Nails</span></a>
+          <a href="#contact"><b>Support</b><span>Call or text in Khmer or English</span></a>
+        </div>
+      </div>
+      <a class="btn btn-main" href="#contact" style="margin-left:10px;padding:11px 20px;font-size:15px">Free consultation</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ================= Hero ================= -->
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">For nail salons</span>
+        <h1>Run your salon. <em>Get paid. Grow.</em></h1>
+        <p class="lead">Gloomin GO brings your front desk, card payments and marketing together. It's a salon POS built by a salon owner, with help from people who speak your language.</p>
+        <!-- Khmer: "POS system for nail salons · help in Khmer and English" (please have a native reader check) -->
+        <p class="khmer" lang="km">ប្រព័ន្ធ POS សម្រាប់ហាងធ្វើក្រចក · ជំនួយជាភាសាខ្មែរ និងអង់គ្លេស</p>
+        <div class="cta">
+          <a class="btn btn-main" href="#contact">Request a free consultation</a>
+          <a class="btn btn-soft" href="#pos">Explore the salon POS</a>
+        </div>
+        <div class="app-line"><span class="chip">📱 Tech phone app</span> Works on iPhone and Android. App store version coming soon.</div>
+      </div>
+
+      <div class="mock" role="img" aria-label="The Gloomin GO front desk: a turn list of technicians and open tickets">
+        <div class="mock-top"><b>Front desk</b><span>Tuesday · 2:15 PM</span></div>
+        <div class="mock-grid">
+          <div class="panel">
+            <h4>Turn list</h4>
+            <div class="tech"><div class="av" style="background:#0d9488">A</div><div><div class="n">Anna</div><div class="s">2 turns</div></div><span class="next">NEXT UP</span></div>
+            <div class="tech"><div class="av" style="background:#7c3aed">K</div><div><div class="n">Kim</div><div class="s">3 turns</div></div></div>
+            <div class="tech"><div class="av" style="background:#ea580c">L</div><div><div class="n">Lina</div><div class="s">3 turns</div></div></div>
+            <div class="tech"><div class="av" style="background:#2563eb">S</div><div><div class="n">Sophea</div><div class="s">4 turns</div></div></div>
+          </div>
+          <div class="panel">
+            <h4>Service</h4>
+            <div class="tkt" style="border-color:#166534"><div class="row"><span>Kim</span><span>$55.00</span></div>Gel manicure · Spa pedicure<br><span class="pill" style="background:var(--green-soft);color:var(--green)">Ready for payment</span></div>
+            <div class="tkt" style="border-color:#1e40af"><div class="row"><span>Lina</span><span>$45.00</span></div>Full set · 1:40 PM – now<br><span class="pill" style="background:var(--blue-soft);color:#1e40af">In service · 35 min</span></div>
+            <div class="tkt" style="border-color:#9f1239"><div class="row"><span>Sophea</span><span>$30.00</span></div>Pedicure<br><span class="pill" style="background:#ffe4e6;color:#9f1239">Waiting</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= Three services ================= -->
+  <section id="services" style="padding-top:30px">
+    <div class="wrap">
+      <div class="center">
+        <div class="kicker">One partner for your salon</div>
+        <h2>Front desk, payments and marketing, together</h2>
+        <p class="sub">Most salons juggle a POS company, a card company and someone for the website. Gloomin GO helps with all three, and you call one number when you need help.</p>
+      </div>
+      <div class="pillars">
+        <div class="pillar">
+          <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
+          <h3>Salon POS</h3>
+          <p>The system at your front desk, made for how nail salons really work.</p>
+          <ul class="ticks"><li>Fair turn list and queue</li><li>Tickets, tips and checkout</li><li>Payroll, reports and close out</li><li>Phone app for techs</li></ul>
+          <a class="more" href="#pos">See the POS →</a>
+        </div>
+        <div class="pillar">
+          <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/></svg></div>
+          <h3>Card payments</h3>
+          <p>A card terminal that takes the total straight from the ticket.</p>
+          <ul class="ticks"><li>Tap, chip and swipe</li><li>Tip picked before the charge</li><li>Your choice of card fee</li><li>Every payment matched to its ticket</li></ul>
+          <a class="more" href="#payments">See payments →</a>
+        </div>
+        <div class="pillar">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 11l18-7-7 18-2-8-9-3z"/></svg></div>
+          <h3>Marketing</h3>
+          <p>Help getting found online and keeping customers coming back.</p>
+          <ul class="ticks"><li>Salon website</li><li>Google Business Profile</li><li>Facebook and Instagram posts</li><li>Flyers, menus and gift cards</li></ul>
+          <a class="more" href="#marketing">See marketing →</a>
+        </div>
+      </div>
+      <div class="call-row">
+        <a class="phone" href="tel:+17317980943">📞 (731) 798-0943</a>
+        <a class="btn btn-main" href="#contact">Request a free consultation</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Salon POS rows ================= -->
+  <section id="pos" style="background:#fff">
+    <div class="wrap">
+      <div class="center">
+        <div class="kicker">Salon POS</div>
+        <h2>Built behind a real front desk</h2>
+        <p class="sub">Every screen fixes something we ran into on a busy Saturday at Zen Nails.</p>
+      </div>
+
+      <div class="row2">
+        <div class="txt">
+          <h3>A turn list everyone trusts</h3>
+          <p>Techs clock in with their PIN and the queue keeps itself fair: whoever has had the fewest turns, and has waited longest, is next.</p>
+          <p>Requested services, walk-ins and the full turn history are tracked, so there's nothing to argue about.</p>
+        </div>
+        <div class="visual">
+          <div class="screen">
+            <h5>Turn details</h5>
+            <div class="line"><span><b>Anna</b> · next up</span><span>2 turns</span></div>
+            <div class="line"><span><b>Kim</b></span><span>3 turns · 1 requested</span></div>
+            <div class="line"><span><b>Lina</b></span><span>3 turns</span></div>
+            <div class="line"><span><b>Sophea</b></span><span>4 turns</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row2 flip">
+        <div class="txt">
+          <h3>Checkout in a few taps</h3>
+          <p>Pick a tip, choose cash or card, and the card terminal lights up with the total. Discounts, gift cards, loyalty points and split tips between techs are all built in.</p>
+          <p>Receipts print the way you set them up.</p>
+        </div>
+        <div class="visual">
+          <div class="screen">
+            <h5>Payment · Kim</h5>
+            <div class="line"><span>Gel manicure</span><span>$35.00</span></div>
+            <div class="line"><span>Spa pedicure</span><span>$20.00</span></div>
+            <div class="tips"><span>No tip</span><span>15%</span><span class="on">18%</span><span>20%</span></div>
+            <div class="line total"><span>Total with tip</span><span>$64.90</span></div>
+            <span class="paybtn">Card · send to terminal</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row2" id="reports">
+        <div class="txt">
+          <h3>Payroll and reports without the calculator</h3>
+          <p>Commission, tips and hours add up as you go. Close out each day, print pay slips, and see sales by day, by tech and by service.</p>
+          <p>An activity log shows who did what: voids, discounts, refunds and cash drawer opens.</p>
+        </div>
+        <div class="visual">
+          <div class="screen">
+            <h5>This week</h5>
+            <div class="bars" aria-hidden="true"><i style="height:45%"></i><i style="height:60%"></i><i style="height:52%"></i><i style="height:70%"></i><i style="height:88%"></i><i style="height:100%"></i><i style="height:40%"></i></div>
+            <div class="line"><span>Services sold</span><span>$6,420.00</span></div>
+            <div class="line"><span>Tips</span><span>$1,035.00</span></div>
+            <div class="line total"><span>Average ticket</span><span>$48.60</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row2 flip" id="app">
+        <div class="txt">
+          <h3>A phone app for your team</h3>
+          <p>Techs see their own sales, tips and appointments, and their phone buzzes when the front desk calls them up.</p>
+          <p>The owner sees the whole salon from anywhere. Each person only sees what you allow.</p>
+        </div>
+        <div class="visual">
+          <div class="phone-mock" role="img" aria-label="The tech phone app showing today's sales and tips">
+            <div class="in">
+              <div style="color:var(--ink2)">Good afternoon, Anna</div>
+              <div style="color:var(--ink2);margin-top:12px">Today's sales</div>
+              <div class="big-num">$310.00</div>
+              <div class="mini"><span>Tips</span><b>$58.00</b></div>
+              <div class="mini"><span>Services</span><b>7</b></div>
+              <div class="mini" style="background:var(--accent);color:#fff"><span>🔔 Front desk is calling you</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Payments ================= -->
+  <section id="payments">
+    <div class="wrap">
+      <div class="center">
+        <div class="kicker">Card payments</div>
+        <h2>Take cards the easy way</h2>
+        <p class="sub">We help you set up card processing with a terminal that connects to Gloomin GO. The amount goes straight from the ticket, so nobody types it twice.</p>
+      </div>
+      <div class="why">
+        <div><b>No typing totals</b>The ticket sends the exact amount, tip included, to the terminal at your front desk.</div>
+        <div><b>Your card fee, your way</b>Add a card fee, change it, or skip it for a regular customer. It shows before the charge.</div>
+        <div><b>Matched to every ticket</b>Each card payment is tied to its ticket and tech, so payroll and close out just add up.</div>
+      </div>
+      <div class="call-row"><a class="btn btn-main" href="#contact">Ask about card processing</a></div>
+    </div>
+  </section>
+
+  <!-- ================= Marketing ================= -->
+  <section id="marketing" style="background:#fff">
+    <div class="wrap">
+      <div class="center">
+        <div class="kicker">Marketing services</div>
+        <h2>Get found. Get booked. Get them back.</h2>
+        <p class="sub">We help your salon look as good online as it does in person.</p>
+      </div>
+      <div class="services">
+        <div class="service">
+          <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg></div>
+          <h3>Website</h3>
+          <ul class="ticks"><li>Your services and prices</li><li>Photos of your work</li><li>Looks great on phones</li><li>Your own web address</li></ul>
+        </div>
+        <div class="service">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+          <h3>Google</h3>
+          <ul class="ticks"><li>Google Business Profile set up</li><li>Hours, photos and services</li><li>Ask happy customers for reviews</li></ul>
+        </div>
+        <div class="service">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <h3>Social &amp; promotions</h3>
+          <ul class="ticks"><li>Facebook and Instagram posts</li><li>Holiday and gift card promos</li><li>Text reminders <span class="soon">Coming soon</span></li></ul>
+        </div>
+        <div class="service">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg></div>
+          <h3>Graphic design</h3>
+          <ul class="ticks"><li>Price menus</li><li>Flyers and signs</li><li>Gift card designs</li><li>Logos</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Our story ================= -->
+  <section id="story">
+    <div class="wrap">
+      <div class="story">
+        <div>
+          <div class="kicker" style="color:#fca5a5">Our story</div>
+          <h2>Made by a salon owner, for salon owners</h2>
+          <p>Gloomin GO started at Zen Nails, a nail salon in Lexington, Tennessee. We built it because we wanted a POS that understood turns, tips and techs, and help from someone who picks up the phone.</p>
+          <p>We're Cambodian-American, and we know many salon owners would rather get help in their own language. So we answer in <strong style="color:#fff">Khmer and English</strong>.</p>
+        </div>
+        <div class="perks">
+          <div class="perk"><b>Be one of our first salons</b><span>We're starting with a few salons. Ask us about early pricing.</span></div>
+          <div class="perk"><b>We set it up with you</b><span>Your menu, prices, staff and PINs, ready before day one.</span></div>
+          <div class="perk"><b>Remote help</b><span>We can fix most problems without coming in.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Free consultation ================= -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="consult">
+        <div>
+          <div class="kicker">Free consultation</div>
+          <h2>Let's talk about your salon</h2>
+          <p style="color:var(--ink2)">Tell us a little about your salon and we'll get back to you. Prefer to talk now? Call or text. We answer in Khmer or English.</p>
+          <a class="phone" href="tel:+17317980943">(731) 798-0943</a>
+          <div class="cta"><a class="btn btn-main" href="sms:+17317980943">Send a text</a><a class="btn btn-light" href="tel:+17317980943">Call now</a></div>
+        </div>
+        <form id="consult" onsubmit="return sendConsult(event)">
+          <div><label for="f-name">Your name</label><input id="f-name" required autocomplete="name"></div>
+          <div><label for="f-salon">Salon name</label><input id="f-salon" required autocomplete="organization"></div>
+          <div><label for="f-phone">Phone</label><input id="f-phone" type="tel" required autocomplete="tel"></div>
+          <div><label for="f-city">City and state</label><input id="f-city" autocomplete="address-level2"></div>
+          <div><label for="f-techs">How many techs?</label>
+            <select id="f-techs"><option>1–3</option><option>4–6</option><option>7–10</option><option>More than 10</option></select></div>
+          <div><label for="f-lang">Language</label>
+            <select id="f-lang"><option>English</option><option>Khmer / ខ្មែរ</option><option>Either</option></select></div>
+          <div class="full"><label>I'm interested in</label>
+            <div class="checks">
+              <label><input type="checkbox" value="Salon POS" checked> Salon POS</label>
+              <label><input type="checkbox" value="Card payments"> Card payments</label>
+              <label><input type="checkbox" value="Website"> Website</label>
+              <label><input type="checkbox" value="Marketing"> Marketing</label>
+            </div>
+          </div>
+          <div class="full"><label for="f-msg">Anything else?</label><textarea id="f-msg" rows="3" placeholder="What POS do you use now? What would you change?"></textarea></div>
+          <div class="full"><button class="btn btn-main" type="submit" style="width:100%">Send</button></div>
+          <p class="note full">Tapping Send opens a text message with your answers, ready to send to us. We only use your number to reply to you.</p>
+          <div id="sent" class="full">Your text is ready. Press send in your messages app. Thank you!</div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= Footer ================= -->
+<footer>
+  <div class="wrap">
+    <div class="fcols">
+      <div>
+        <div class="fbrand"><img src="images/logo.png" alt=""> <span>Gloomin<span style="color:#f87171">•</span>GO</span></div>
+        <p style="margin:0 0 10px">Salon POS, payments and marketing.<br>Help in Khmer and English.</p>
+        <p style="margin:0">Find us on Facebook: <b style="color:#fff">Gloomin•GO</b></p>
+      </div>
+      <div>
+        <h4>Products</h4>
+        <a href="#pos">Salon POS</a><a href="#app">Phone app</a><a href="#payments">Card payments</a><a href="#marketing">Marketing</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="#story">Our story</a><a href="#contact">Free consultation</a><a href="#contact">Support</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="tel:+17317980943">(731) 798-0943</a><a href="sms:+17317980943">Text us</a><span style="display:block;padding:3px 0">Jackson, Tennessee</span>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© <span id="year">2026</span> Gloomin Grow LLC. All rights reserved.</span>
+      <span>Gloomin•GO is a product of Gloomin Grow LLC.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  function toggleMenu(button) {
+    const open = document.getElementById("nav").classList.toggle("open");
+    button.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  // close the phone menu after picking a link
+  document.querySelectorAll("#nav a").forEach(a => a.addEventListener("click", () => {
+    document.getElementById("nav").classList.remove("open");
+  }));
+
+  // Free consultation: there's no server yet, so the answers go into a text message to our number.
+  function sendConsult(e) {
+    e.preventDefault();
+    const v = id => document.getElementById(id).value.trim();
+    const wants = [...document.querySelectorAll(".checks input:checked")].map(c => c.value).join(", ");
+    const body = [
+      "Gloomin GO consultation",
+      "Name: " + v("f-name"),
+      "Salon: " + v("f-salon"),
+      "Phone: " + v("f-phone"),
+      v("f-city") ? "City: " + v("f-city") : "",
+      "Techs: " + v("f-techs"),
+      "Language: " + v("f-lang"),
+      wants ? "Interested in: " + wants : "",
+      v("f-msg") ? "Note: " + v("f-msg") : ""
+    ].filter(Boolean).join("\n");
+    document.getElementById("sent").style.display = "block";
+    window.location.href = "sms:+17317980943?&body=" + encodeURIComponent(body);
+    return false;
+  }
+</script>
+</body>
+</html>
